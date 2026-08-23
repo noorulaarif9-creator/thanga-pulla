@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Happy Birthday My Thangoo ❤️</title>
+  
+  <!-- Romantic & Love Theme Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & BASE STYLES
+       ========================================================================== */
+    :root {
+      --pink: #ffb6c1;
+      --dark-pink: #ff1493;
+      --hot-pink: #ff69b4;
+      --light-pink: #fff0f5;
+      --deep-red: #c71585;
+      --white: #ffffff;
+      --shadow: 0 8px 32px 0 rgba(255, 105, 180, 0.37);
+      --glass-bg: rgba(255, 255, 255, 0.12);
+      --glass-border: rgba(255, 255, 255, 0.25);
+      --font-romantic: 'Great Vibes', cursive;
+      --font-letter: 'Dancing Script', cursive; /* HIGHLY READABLE & ELEGANT LOVE FONT */
+      --font-main: 'Montserrat', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: radial-gradient(circle at center, #3d0028 0%, #200015 60%, #0d0009 100%);
+      color: var(--white);
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Dynamic Twinkling Stars & Vinmeen Background */
+    #stars-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 6px #fff, 0 0 12px var(--hot-pink);
+      animation: twinkle var(--duration) infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.4); }
+    }
+
+    /* Floating Love Emojis Background */
+    #emoji-bg-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .floating-emoji {
+      position: absolute;
+      bottom: -50px;
+      font-size: clamp(1rem, 3vw, 1.8rem);
+      opacity: 0.7;
+      animation: floatUp 8s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    #particle-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .music-control {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-border);
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+
+    .music-control:active {
+      transform: scale(0.95);
+    }
+
+    .page {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      z-index: 10;
+    }
+
+    .page.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: clamp(20px, 5vw, 35px);
+      box-shadow: var(--shadow);
+      text-align: center;
+      max-width: 550px;
+      width: 92%;
+      position: relative;
+      z-index: 5;
+    }
+
+    .romantic-heading {
+      font-family: var(--font-romantic);
+      font-size: clamp(2.5rem, 8vw, 3.8rem);
+      color: var(--pink);
+      text-shadow: 0 0 15px var(--hot-pink);
+      line-height: 1.2;
+    }
+
+    .btn {
+      background: linear-gradient(45deg, var(--hot-pink), var(--dark-pink));
+      color: white;
+      border: none;
+      padding: clamp(10px, 3vw, 14px) clamp(22px, 5vw, 32px);
+      font-size: clamp(0.95rem, 3vw, 1.1rem);
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(255, 20, 147, 0.5);
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+      outline: none;
+      font-family: var(--font-main);
+    }
+
+    .btn:hover, .btn:active {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 6px 25px rgba(255, 20, 147, 0.7);
+    }
+
+    /* PAGE 1: Countdown */
+    .timer-display {
+      font-size: clamp(2.8rem, 10vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-shadow: 0 0 20px var(--hot-pink), 0 0 40px var(--dark-pink);
+      animation: timerGlow 2s infinite alternate;
+      margin: 15px 0;
+    }
+
+    /* PAGE 2: Reveal */
+    .countdown-overlay {
+      position: absolute;
+      font-size: clamp(5rem, 20vw, 8rem);
+      font-weight: bold;
+      color: var(--white);
+      text-shadow: 0 0 30px var(--hot-pink);
+      animation: zoomFade 1s forwards;
+      pointer-events: none;
+    }
+
+    .wish-container {
+      font-size: clamp(0.95rem, 3vw, 1.15rem);
+      line-height: 1.6;
+      color: #fff;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .wish-line {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      margin-bottom: 6px;
+    }
+
+    .wish-line.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* PAGE 3: ENHANCED REALISTIC BUTTERFLIES */
+    #page3 {
+      justify-content: flex-start;
+      padding-top: clamp(40px, 8vh, 70px);
+    }
+
+    .butterfly-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .real-butterfly {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      cursor: pointer;
+      pointer-events: auto;
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 0 12px rgba(255, 105, 180, 0.9));
+      transition: transform 0.3s ease;
+    }
+
+    .butterfly-body {
+      position: absolute;
+      left: 28px;
+      top: 12px;
+      width: 4px;
+      height: 36px;
+      background: linear-gradient(to bottom, #ffe4e1, #11000a);
+      border-radius: 50%;
+      z-index: 2;
+      box-shadow: 0 0 8px #ff69b4;
+    }
+
+    .butterfly-wing {
+      position: absolute;
+      top: 2px;
+      width: 28px;
+      height: 48px;
+      background: radial-gradient(circle at 30% 30%, #ffc0cb 0%, #ff1493 60%, #4a0033 100%);
+      border-radius: 85% 15% 85% 35%;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      transform-origin: right center;
+      box-shadow: inset 0 0 8px rgba(255,255,255,0.6);
+    }
+
+    .butterfly-wing.left {
+      left: 0;
+      animation: flapLeft 0.28s infinite alternate ease-in-out;
+    }
+
+    .butterfly-wing.right {
+      left: 30px;
+      border-radius: 15% 85% 35% 85%;
+      transform-origin: left center;
+      animation: flapRight 0.28s infinite alternate ease-in-out;
+    }
+
+    @keyframes flapLeft {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(78deg); }
+    }
+
+    @keyframes flapRight {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(-78deg); }
+    }
+
+    .quote-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      z-index: 5;
+      margin-top: 12px;
+    }
+
+    .quote-box {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: clamp(0.9rem, 2.8vw, 1.05rem);
+      color: #fff;
+      display: none;
+      animation: popup 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .quote-box.active {
+      display: block;
+    }
+
+    /* PAGE 4: POPUP PROPOSAL WITH ENHANCED POP EFFECT */
+    .proposal-heart {
+      font-size: clamp(3.5rem, 12vw, 5rem);
+      animation: heartbeat 1.2s infinite;
+      margin-bottom: 8px;
+    }
+
+    .popup-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      width: 88%;
+      max-width: 420px;
+      background: rgba(35, 0, 24, 0.96);
+      border: 2px solid var(--hot-pink);
+      border-radius: 25px;
+      padding: 25px 20px;
+      box-shadow: 0 0 50px rgba(255, 20, 147, 0.8);
+      z-index: 100;
+      text-align: center;
+      opacity: 0;
+      transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .popup-modal.active {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+
+    /* PAGE 5: QUIZ MODAL FEEDBACK */
+    .quiz-progress {
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      color: var(--pink);
+      margin-bottom: 12px;
+    }
+
+    .question-text {
+      font-size: clamp(1.1rem, 3.5vw, 1.3rem);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .option-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--glass-border);
+      color: white;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: clamp(0.9rem, 2.8vw, 1rem);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.3s;
+    }
+
+    .quiz-modal-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(20, 0, 15, 0.92);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 10;
+      padding: 15px;
+    }
+
+    .quiz-modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .quiz-modal-gif {
+      width: 90px;
+      height: 90px;
+      border-radius: 18px;
+      object-fit: cover;
+      box-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+    }
+
+    /* PAGE 6: LETTER JAR */
+    .jar-stage {
+      position: relative;
+      width: 140px;
+      height: 180px;
+      margin: 15px auto;
+      cursor: pointer;
+    }
+
+    .glass-jar {
+      width: 100%;
+      height: 100%;
+      border: 4px solid rgba(255, 255, 255, 0.7);
+      border-radius: 25px 25px 45px 45px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+      backdrop-filter: blur(5px);
+      box-shadow: 0 0 30px rgba(255, 105, 180, 0.4);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .jar-lid {
+      width: 90px;
+      height: 20px;
+      background: linear-gradient(90deg, #ffb6c1, #fff);
+      border-radius: 10px;
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .jar-stage.open .jar-lid {
+      transform: translateX(-50%) translateY(-45px) rotate(-35deg);
+    }
+
+    .rolled-scroll {
+      width: 40px;
+      height: 70px;
+      background: linear-gradient(45deg, #fff8dc, #ffe4b5);
+      border-radius: 6px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      position: relative;
+      transition: all 0.8s ease;
+    }
+
+    .rolled-scroll::after {
+      content: '❤️';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.1rem;
+    }
+
+    .jar-stage.open .rolled-scroll {
+      transform: translateY(-70px) scale(0);
+      opacity: 0;
+    }
+
+    .letter-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.7);
+      width: 90%;
+      max-width: 480px;
+      background: linear-gradient(135deg, #fffdfa 0%, #fff0f5 100%);
+      color: #2c001e;
+      padding: 30px 22px 22px 22px;
+      border-radius: 20px;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.6), 0 0 30px var(--hot-pink);
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .letter-modal.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* ENHANCED LETTER FONT STYLING FOR HIGH READABILITY */
+    .letter-content {
+      font-family: var(--font-letter);
+      font-size: clamp(1.4rem, 4.2vw, 1.75rem);
+      font-weight: 600;
+      line-height: 1.6;
+      letter-spacing: 0.4px;
+      color: #3d002e;
+      text-align: left;
+      white-space: pre-wrap;
+      max-height: 52vh;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
+
+    .letter-content b, .letter-content strong {
+      font-weight: 700;
+      color: #200015;
+    }
+
+    .flash-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: white;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease-out;
+    }
+
+    .flash-screen.active { opacity: 1; }
+
+    @keyframes timerGlow {
+      from { text-shadow: 0 0 15px var(--hot-pink); }
+      to { text-shadow: 0 0 35px var(--dark-pink), 0 0 10px #fff; }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    @keyframes popup {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes zoomFade {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Starry Background Vinmeen Effect -->
+  <div id="stars-container"></div>
+
+  <!-- Floating Background Love Emojis -->
+  <div id="emoji-bg-container"></div>
+
+  <div id="particle-container"></div>
+  <div id="flash-overlay" class="flash-screen"></div>
+
+  <!-- AUDIO ELEMENT FOR ASSETS BACKGROUND BGM -->
+  <audio id="bgm-audio" src="assets/bgm-2.mp3" loop preload="auto"></audio>
+
+  <div class="music-control" id="music-btn">
+    <span style="font-size: 1.3rem;" id="music-icon">🎵</span>
+  </div>
+
+  <!-- PAGE 1: COUNTDOWN -->
+  <section class="page active" id="page1">
+    <div class="glass-card">
+      <div style="font-size: clamp(1.3rem, 4vw, 1.8rem); font-family: var(--font-romantic); color: var(--pink);">Something special is waiting for you...</div>
+      <div class="timer-display" id="timer">11 : 59 : 57</div>
+      <div style="font-size: 0.85rem; color: var(--pink);">Stay here until midnight ❤️</div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: REVEAL -->
+  <section class="page" id="page2">
+    <div id="countdown-reveal-overlay" class="countdown-overlay"></div>
+    <div class="glass-card" id="reveal-card" style="opacity: 0; transition: opacity 1s;">
+      <h1 class="romantic-heading">Happy Birthday Thangoo Pulla! 🥳🫶🏻💗</h1>
+      <div class="wish-container">
+        <div class="wish-line">💖 I hope your Birthday is as beautiful 🌸</div>
+        <div class="wish-line">and full of love ❤️ as you are. 🥰</div>
+        <div class="wish-line">You deserve only the best ✨</div>
+        <div class="wish-line">,and I wish that for you. 💫</div>
+        <div class="wish-line">Best wishes, my love. 💕🫂</div>
+      </div>
+      <button class="btn" id="btn-memories" style="display: none;" onclick="navigateTo(3)">
+        💗 Memories
+      </button>
+    </div>
+  </section>
+
+  <!-- PAGE 3: REALISTIC BUTTERFLY GARDEN -->
+  <section class="page" id="page3">
+    <div id="quote-wrapper-card" class="glass-card" style="max-width: 480px; padding: 20px;">
+      <h2 class="romantic-heading" style="font-size: clamp(2.2rem, 6vw, 2.8rem);">Memory Garden 🦋</h2>
+      <div style="background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 20px; display: inline-block; font-size: 0.8rem;" id="butterfly-progress">0 / 5 memories unlocked</div>
+      
+      <div class="quote-grid">
+        <div class="quote-box" id="quote-0">"💞 Happy Birthday to my soulmate, my safe place, and my peace. 🫂🌍❤️"</div>
+        <div class="quote-box" id="quote-1">"You are the best thing that ever happened to me. 🥹💗 I love you infinitely. ♾️❤️"</div>
+        <div class="quote-box" id="quote-2">"I never believed in soulmates ✨ until the day I met you. 🥺💘Happy Birthday! 🎂🥳"</div>
+        <div class="quote-box" id="quote-3">"You make falling in love feel easy. 🫶🏻💞"</div>
+        <div class="quote-box" id="quote-4">"Happy Birthday, my love! You are my everything. ❤️♾️"</div>
+      </div>
+    </div>
+
+    <div class="butterfly-container" id="butterfly-container"></div>
+
+    <button class="btn" id="btn-love-you" style="display: none; position: fixed; bottom: 25px; z-index: 20;" onclick="navigateTo(4)">
+      ❤️ Love You
+    </button>
+  </section>
+
+  <!-- PAGE 4: PROPOSAL WITH BIG GIF & POP EFFECT -->
+  <section class="page" id="page4">
+    <div class="glass-card">
+      <div class="proposal-heart">💖</div>
+      <h2 class="romantic-heading" id="proposal-title" style="font-size: clamp(2.2rem, 6vw, 2.8rem); margin-bottom: 15px;">Will you fall in love with me? 🥹❤️</h2>
+      
+      <div id="proposal-btn-group" style="display: flex; justify-content: center; gap: 15px; min-height: 70px; position: relative; width: 100%;">
+        <span id="playful-text" style="position: absolute; top: -30px; color: var(--pink); font-weight: bold; font-size: 0.9rem; opacity: 0; transition: opacity 0.3s;"></span>
+        <button class="btn" id="btn-yes" onclick="handleYesClick()">YES 💕</button>
+        <button class="btn" id="btn-no" style="background: rgba(255,255,255,0.2); box-shadow: none;" onclick="handleNoInteraction()">NO 🙈</button>
+      </div>
+    </div>
+
+    <!-- Celebration Popup with Big Celebration GIF -->
+    <div class="popup-modal" id="proposal-popup">
+      <h2 class="romantic-heading" style="font-size: clamp(2.3rem, 7vw, 3rem); margin-bottom: 8px;">Congratulations! 🎉❤️</h2>
+      
+      <!-- Big Romantic Celebration GIF -->
+      <div style="margin: 10px 0;">
+        <img src="assets/dudu-giving-flowers-bubu-flowers.gif" 
+             alt="Love Celebration GIF" 
+             style="width: 100%; max-width: 230px; height: 165px; object-fit: cover; border-radius: 20px; box-shadow: 0 0 25px rgba(255, 105, 180, 0.8);">
+      </div>
+
+      <p style="font-size: clamp(1.4rem, 5vw, 1.8rem); font-family: var(--font-romantic); color: var(--pink); margin: 10px 0; font-weight: bold;">You win my heart 💗</p>
+      
+      <button class="btn" style="margin-top: 10px;" onclick="closeProposalPopupAndContinue()">🧠 Quiz</button>
+    </div>
+  </section>
+
+  <!-- PAGE 5: LOVE QUIZ WITH GIF OVERLAY MODAL -->
+  <section class="page" id="page5">
+    <div class="glass-card">
+      <div id="quiz-body">
+        <div class="quiz-progress" id="quiz-progress">Love Quiz ❤️ • Question 1 / 5</div>
+        <div class="question-text" id="quiz-question">Loading...</div>
+        <div class="options-grid" id="quiz-options"></div>
+
+        <!-- Quiz Reaction Overlay Modal -->
+        <div class="quiz-modal-overlay" id="quiz-modal-overlay">
+          <img class="quiz-modal-gif" id="quiz-modal-gif" src="" alt="Reaction">
+          <div id="quiz-modal-status" style="font-weight: bold; font-size: 1.1rem;"></div>
+          <button class="btn" style="margin-top: 5px; padding: 8px 20px;" onclick="continueQuiz()">Continue ❤️</button>
+        </div>
+      </div>
+
+      <div id="quiz-result" style="display: none;">
+        <h2 class="romantic-heading">Your Score</h2>
+        <div style="margin: 12px 0;">
+          <img id="result-gif" style="width: 100px; height: 100px; border-radius: 18px; object-fit: cover;" src="" alt="Score reaction">
+        </div>
+        <div style="font-size: 2.2rem; font-weight: bold; margin-bottom: 12px;" id="score-text">100% ❤️</div>
+        <button class="btn" onclick="navigateTo(6)">💌 Letter</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 6: LETTER JAR -->
+  <section class="page" id="page6">
+    <div class="glass-card">
+      <h2 class="romantic-heading" style="font-size: clamp(2.2rem, 6vw, 2.8rem);">A little letter for you...</h2>
+      
+      <div class="jar-stage" id="jar" onclick="openJar()">
+        <div class="jar-lid"></div>
+        <div class="glass-jar">
+          <div class="rolled-scroll"></div>
+        </div>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--pink);">Tap the jar to open ❤️</p>
+    </div>
+
+    <div class="letter-modal" id="letter-modal">
+      <button style="position: absolute; top: 12px; right: 12px; background: rgba(255,20,147,0.1); border: 1px solid var(--hot-pink); color: var(--dark-pink); padding: 4px 10px; border-radius: 12px; font-size: 0.75rem; cursor: pointer; font-weight: bold;" onclick="skipTyping()">SKIP</button>
+      <div class="letter-content" id="letter-text"></div>
+      <div style="text-align: center; margin-top: 12px;">
+        <button class="btn" id="btn-loop" style="display: none;" onclick="resetToCountdown()">❤️ Love Loop</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const TEST_MODE = true; 
+
+    const state = {
+      currentPage: 1,
+      memoriesUnlocked: 0,
+      noMoves: 0,
+      quizIndex: 0,
+      score: 0,
+      typingInterval: null,
+      isTyping: false,
+      audioPlaying: false,
+      butterflies: []
+    };
+
+    const quizData = [
+      { q: "Where did our favourite memories begin? 🥹💭", options: ["School", "College", "Online", "Somewhere unexpected"], correct: 0 },
+      { q: "Which word describes our memories best? ✨", options: ["Ordinary", "Beautiful 🌸", "Wonderful 💖", "Random 😜"], correct: 2 },
+      { q: "Which one makes me happy? 🥰", options: ["Mobile 📱", "Food 🍕", "Chocolate 🍫", "YOU ❤️🫵🏻"], correct: 3 },
+      { q: "Which one would I choose? 💭❤️", options: ["One million rupees", "A luxury car", "A lifetime with you", "A vacation"], correct: 2 },
+      { q: "What do I like about you? 😌💗", options: ["Your Smile 😊", "Your Eyes 👀", "Your Kutty Thoppa 🥹😂❤️", "All in One 😍💯❤️"], correct: 3}
+    ];
+
+    const correctGifs = [
+      "assets/happy-dudu.gif",
+      "assets/happy-dudu.gif",
+    ];
+
+    const wrongGifs = [
+      "assets/sad-bubu.gif",
+      "assets/sad-bubu.gif"
+    ];
+
+    const scoreGifs = {
+      0: "assets/angry.gif",
+      20: "assets/normal.gif",
+      40: "assets/normalhappy.gif",
+      60: "assets/happy.gif",
+      100: "assets/dudububuhappy.gif"
+    };
+
+    const letterContent = `Hey Thangoo Pulla... 🥹❤️\n
+
+Nee enna thaa “enna vena vena” nu sonnalum, na eppium ma unna tha love pannitu tha irupa. ❤️♾️ Aathu unaku eppo puriyutho, appo aathvarikum na unna tha love pannuva. 🫂💗
+
+Nee “enna da ivan ippudi la pandrana” nu nenikalam 😂🥹… but ennala sollama iruka mudiyala. ❤️ Nee yetha nenichi “vena” nu sollura nu enaku theriyum… aathu la na pathukura. 🫶🏻
+
+Aana enakulla irukuratha sollita, na ippium unna love pandra. ❤️🥺 Aana aatha nee accept pandra varikum, aathu varikum na unkitta antha maari yethuvum nadanthuka matta… antha maari yethuvum panna um matta. 🤍
+
+Ippo eppudi pesuramo, appudiya tha pesuva… palaguva. 🫂❤️ Na okay vaa? 🥹💗 Aathu nee enna love pandra nu accept pandra varikum. 🫶🏻
+
+Ippothiku studies-ah mattum concentrate pannu. 📚✨ Vera yathulayum concentrate panna kudathu, okay vaa? 🥹❤️
+
+Once again… 💐✨
+Wishing you many 🤗 more happy ☺️ returns of the day! 🥳🎂💖
+
+**My dear Dosa Karandi 🥄😂❤️**
+
+🎀💐 **Happy Birthday!** 🧁🥳💗
+
+Wishing you a long life filled with happiness 🥰, good health 🌸, endless smiles 😊, beautiful memories 💫, and great success. ✨👑
+
+Stay happy always, Thangoo Pulla! 🫂❤️
+Once again, **Happy Birthday!** 🎂🥳💐💗♾️
+`;
+
+    /* STARRY BACKGROUND & VINMEEN GENERATOR */
+    function initStarBackground() {
+      const container = document.getElementById('stars-container');
+      const starCount = window.innerWidth < 600 ? 45 : 85;
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 3 + 1;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${Math.random() * 100}vw`;
+        star.style.top = `${Math.random() * 100}vh`;
+        star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+        container.appendChild(star);
+      }
+    }
+
+    /* BACKGROUND FLOATING EMOJIS */
+    function initFloatingEmojis() {
+      const container = document.getElementById('emoji-bg-container');
+      const emojis = ['💖', '❤️', '✨', '🌸', '💗', '💕'];
+      setInterval(() => {
+        const e = document.createElement('div');
+        e.className = 'floating-emoji';
+        e.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        e.style.left = `${Math.random() * 95}vw`;
+        e.style.animationDuration = `${Math.random() * 4 + 6}s`;
+        container.appendChild(e);
+
+        setTimeout(() => e.remove(), 9000);
+      }, 850);
+    }
+
+    /* BACKGROUND BGM AUDIO PLAYER LOGIC */
+    const bgmAudio = document.getElementById('bgm-audio');
+    const musicBtn = document.getElementById('music-btn');
+
+    function playAudio() {
+      bgmAudio.play().then(() => {
+        state.audioPlaying = true;
+        document.getElementById('music-icon').textContent = '💖';
+      }).catch((err) => {
+        console.log("Autoplay waiting for user gesture:", err);
+      });
+    }
+
+    function pauseAudio() {
+      bgmAudio.pause();
+      state.audioPlaying = false;
+      document.getElementById('music-icon').textContent = '🎵';
+    }
+
+    musicBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if(!state.audioPlaying) {
+        playAudio();
+      } else {
+        pauseAudio();
+      }
+    });
+
+    // Mobile-friendly first user interaction trigger
+    document.body.addEventListener('click', () => {
+      if(!state.audioPlaying) {
+        playAudio();
+      }
+    }, { once: true });
+
+    /* NAVIGATION */
+    function navigateTo(pageNumber) {
+      document.getElementById(`page${state.currentPage}`).classList.remove('active');
+      state.currentPage = pageNumber;
+      setTimeout(() => {
+        document.getElementById(`page${pageNumber}`).classList.add('active');
+        if(pageNumber === 2) startBirthdayReveal();
+        if(pageNumber === 3) initButterflies();
+        if(pageNumber === 5) loadQuizQuestion();
+      }, 300);
+    }
+
+    /* PAGE 1: COUNTDOWN */
+    let countdownSecs = 57;
+    let countdownInterval = null;
+
+    function startMidnightCountdown() {
+      const timerEl = document.getElementById('timer');
+      if(countdownInterval) clearInterval(countdownInterval);
+      
+      countdownInterval = setInterval(() => {
+        if(TEST_MODE) {
+          if(countdownSecs < 60) {
+            timerEl.textContent = `11 : 59 : ${countdownSecs}`;
+            countdownSecs++;
+          } else {
+            timerEl.textContent = "12 : 00 : 00";
+            clearInterval(countdownInterval);
+            triggerFlashTransition();
+          }
+        } else {
+          const now = new Date();
+          const h = String(now.getHours()).padStart(2, '0');
+          const m = String(now.getMinutes()).padStart(2, '0');
+          const s = String(now.getSeconds()).padStart(2, '0');
+          timerEl.textContent = `${h} : ${m} : ${s}`;
+          if(h === '00' && m === '00' && s === '00') {
+            clearInterval(countdownInterval);
+            triggerFlashTransition();
+          }
+        }
+      }, 1000);
+    }
+
+    function triggerFlashTransition() {
+      const flash = document.getElementById('flash-overlay');
+      flash.classList.add('active');
+      setTimeout(() => {
+        navigateTo(2);
+        flash.classList.remove('active');
+      }, 600);
+    }
+
+    /* PAGE 2: REVEAL */
+    function startBirthdayReveal() {
+      const overlay = document.getElementById('countdown-reveal-overlay');
+      const card = document.getElementById('reveal-card');
+      const numbers = ['3', '2', '1'];
+      let idx = 0;
+      overlay.style.display = 'block';
+
+      const interval = setInterval(() => {
+        if(idx < numbers.length) {
+          overlay.textContent = numbers[idx];
+          overlay.style.animation = 'none';
+          overlay.offsetHeight;
+          overlay.style.animation = 'zoomFade 1s forwards';
+          idx++;
+        } else {
+          clearInterval(interval);
+          overlay.style.display = 'none';
+          card.style.opacity = '1';
+          const lines = document.querySelectorAll('.wish-line');
+          lines.forEach((line, i) => {
+            setTimeout(() => {
+              line.classList.add('visible');
+              if(i === lines.length - 1) {
+                setTimeout(() => document.getElementById('btn-memories').style.display = 'inline-flex', 800);
+              }
+            }, i * 800);
+          });
+        }
+      }, 1000);
+    }
+
+    /* PAGE 3: SAFE REALISTIC BUTTERFLY FLIGHT FOR ALL SCREENS */
+    function initButterflies() {
+      const container = document.getElementById('butterfly-container');
+      container.innerHTML = '';
+      state.memoriesUnlocked = 0;
+      state.butterflies = [];
+      document.getElementById('butterfly-progress').textContent = '0 / 5 memories unlocked';
+      document.querySelectorAll('.quote-box').forEach(q => q.classList.remove('active'));
+      document.getElementById('btn-love-you').style.display = 'none';
+
+      for(let i = 0; i < 5; i++) {
+        const b = document.createElement('div');
+        b.className = 'real-butterfly';
+        b.dataset.id = i;
+        b.innerHTML = `
+          <div class="butterfly-body"></div>
+          <div class="butterfly-wing left"></div>
+          <div class="butterfly-wing right"></div>
+        `;
+        container.appendChild(b);
+        state.butterflies.push({ el: b, clicked: false, timer: null });
+        animateButterflySafeFlight(b, i);
+
+        // Touch and click listener for high mobile compatibility
+        b.addEventListener('pointerdown', (e) => handleButterflyClick(e, i));
+      }
+    }
+
+    function animateButterflySafeFlight(el, idx) {
+      function getRandomSafePos() {
+        const side = Math.floor(Math.random() * 3);
+        let x, y;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+
+        if (side === 0) {
+          x = Math.random() * (w * 0.2) + 10;
+          y = Math.random() * (h - 140) + 40;
+        } else if (side === 1) {
+          x = w - (Math.random() * (w * 0.2) + 70);
+          y = Math.random() * (h - 140) + 40;
+        } else {
+          x = Math.random() * (w - 80) + 10;
+          y = h - (Math.random() * 100 + 70);
+        }
+        return { x, y };
+      }
+
+      let pos = getRandomSafePos();
+      el.style.left = `${pos.x}px`;
+      el.style.top = `${pos.y}px`;
+
+      state.butterflies[idx].timer = setInterval(() => {
+        if(state.butterflies[idx].clicked) {
+          clearInterval(state.butterflies[idx].timer);
+          return;
+        }
+        pos = getRandomSafePos();
+        el.style.transition = `left ${3.2 + idx}s ease-in-out, top ${3.2 + idx}s ease-in-out`;
+        el.style.left = `${pos.x}px`;
+        el.style.top = `${pos.y}px`;
+      }, (3.2 + idx) * 1000);
+    }
+
+    function handleButterflyClick(e, index) {
+      const bObj = state.butterflies[index];
+      if(bObj.clicked) return;
+
+      bObj.clicked = true;
+      if(bObj.timer) clearInterval(bObj.timer);
+
+      const quote = document.getElementById(`quote-${index}`);
+      quote.classList.add('active');
+
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const cornerPos = [
+        { x: 15, y: 55 },
+        { x: w - 70, y: 55 },
+        { x: 15, y: h - 75 },
+        { x: w - 70, y: h - 75 },
+        { x: w / 2 - 30, y: 15 }
+      ];
+
+      const dest = cornerPos[index];
+      bObj.el.style.transition = "all 1.4s cubic-bezier(0.25, 1, 0.5, 1)";
+      bObj.el.style.left = `${dest.x}px`;
+      bObj.el.style.top = `${dest.y}px`;
+
+      state.memoriesUnlocked++;
+      document.getElementById('butterfly-progress').textContent = `${state.memoriesUnlocked} / 5 memories unlocked`;
+      createHeartBurst(e.clientX || w/2, e.clientY || h/2, 12);
+
+      if(state.memoriesUnlocked === 5) {
+        setTimeout(() => triggerButterfliesCenterFly(), 1000);
+      }
+    }
+
+    function triggerButterfliesCenterFly() {
+      const centerX = window.innerWidth / 2 - 30;
+      const centerY = window.innerHeight / 2 - 30;
+
+      state.butterflies.forEach((bObj) => {
+        bObj.el.style.transition = "all 1.8s ease-in-out";
+        bObj.el.style.left = `${centerX}px`;
+        bObj.el.style.top = `${centerY}px`;
+        bObj.el.style.transform = "scale(0) rotate(360deg)";
+        bObj.el.style.opacity = "0";
+      });
+
+      setTimeout(() => {
+        createHeartBurst(centerX + 30, centerY + 30, 35);
+        document.getElementById('btn-love-you').style.display = 'inline-flex';
+      }, 1800);
+    }
+
+    /* PAGE 4: PROPOSAL POPUP */
+    const noTexts = ["Are you sure? 👀", "Think again 😭", "No chance 😂", "Try catching me!", "Hehe nope!"];
+    function handleNoInteraction() {
+      if(state.noMoves < 5) {
+        const btnNo = document.getElementById('btn-no');
+        const btnYes = document.getElementById('btn-yes');
+        const playful = document.getElementById('playful-text');
+
+        const x = (Math.random() - 0.5) * 140;
+        const y = (Math.random() - 0.5) * 90;
+        btnNo.style.transform = `translate(${x}px, ${y}px)`;
+
+        playful.textContent = noTexts[state.noMoves];
+        playful.style.opacity = '1';
+
+        state.noMoves++;
+        btnYes.style.transform = `scale(${1 + state.noMoves * 0.1})`;
+
+        if(state.noMoves === 5) {
+          setTimeout(() => {
+            btnNo.style.display = 'none';
+            playful.style.opacity = '0';
+          }, 300);
+        }
+      }
+    }
+
+    function handleYesClick() {
+      document.getElementById('proposal-popup').classList.add('active');
+      createHeartBurst(window.innerWidth / 2, window.innerHeight / 2, 45);
+    }
+
+    function closeProposalPopupAndContinue() {
+      document.getElementById('proposal-popup').classList.remove('active');
+      setTimeout(() => navigateTo(5), 300);
+    }
+
+    /* PAGE 5: QUIZ WITH MODAL OVERLAY & CONTINUE BUTTON */
+    function loadQuizQuestion() {
+      const q = quizData[state.quizIndex];
+      document.getElementById('quiz-progress').textContent = `Love Quiz ❤️ • Question ${state.quizIndex + 1} / 5`;
+      document.getElementById('quiz-question').textContent = q.q;
+      document.getElementById('quiz-modal-overlay').classList.remove('active');
+
+      const grid = document.getElementById('quiz-options');
+      grid.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt;
+        btn.onclick = () => handleQuizChoice(idx);
+        grid.appendChild(btn);
+      });
+    }
+
+    function handleQuizChoice(selectedIndex) {
+      const q = quizData[state.quizIndex];
+      const modal = document.getElementById('quiz-modal-overlay');
+      const gif = document.getElementById('quiz-modal-gif');
+      const status = document.getElementById('quiz-modal-status');
+
+      if(selectedIndex === q.correct) {
+        state.score += 20;
+        gif.src = correctGifs[Math.floor(Math.random() * correctGifs.length)];
+        status.textContent = "Correct Answer! ❤️";
+        status.style.color = "#2ecc71";
+        createHeartBurst(window.innerWidth / 2, window.innerHeight / 2, 12);
+      } else {
+        gif.src = wrongGifs[Math.floor(Math.random() * wrongGifs.length)];
+        status.textContent = "Answer Wrong! 😭";
+        status.style.color = "#e74c3c";
+      }
+
+      modal.classList.add('active');
+    }
+
+    function continueQuiz() {
+      document.getElementById('quiz-modal-overlay').classList.remove('active');
+      state.quizIndex++;
+      if(state.quizIndex < quizData.length) {
+        loadQuizQuestion();
+      } else {
+        showQuizResults();
+      }
+    }
+
+    function showQuizResults() {
+      document.getElementById('quiz-body').style.display = 'none';
+      const res = document.getElementById('quiz-result');
+      res.style.display = 'block';
+
+      document.getElementById('score-text').textContent = `${state.score}% ❤️`;
+      const resultGif = document.getElementById('result-gif');
+      
+      if(state.score <= 20) resultGif.src = scoreGifs[0];
+      else if(state.score <= 40) resultGif.src = scoreGifs[20];
+      else if(state.score <= 60) resultGif.src = scoreGifs[40];
+      else if(state.score <= 80) resultGif.src = scoreGifs[60];
+      else resultGif.src = scoreGifs[100];
+    }
+
+    /* PAGE 6: LETTER JAR */
+    function openJar() {
+      const jar = document.getElementById('jar');
+      if(jar.classList.contains('open')) return;
+      
+      jar.classList.add('open');
+      createHeartBurst(window.innerWidth / 2, window.innerHeight / 2, 25);
+
+      setTimeout(() => {
+        document.getElementById('letter-modal').classList.add('active');
+        startTypingLetter();
+      }, 700);
+    }
+
+    function startTypingLetter() {
+      const letterEl = document.getElementById('letter-text');
+      letterEl.textContent = '';
+      state.isTyping = true;
+      let i = 0;
+
+      state.typingInterval = setInterval(() => {
+        if(i < letterContent.length) {
+          letterEl.textContent += letterContent.charAt(i);
+          i++;
+        } else {
+          finishLetter();
+        }
+      }, 40);
+    }
+
+    function skipTyping() {
+      if(state.isTyping) {
+        clearInterval(state.typingInterval);
+        document.getElementById('letter-text').textContent = letterContent;
+        finishLetter();
+      }
+    }
+
+    function finishLetter() {
+      state.isTyping = false;
+      document.getElementById('btn-loop').style.display = 'inline-flex';
+    }
+
+    /* LOVE LOOP DIRECTLY TO COUNTDOWN PAGE */
+    function resetToCountdown() {
+      state.memoriesUnlocked = 0;
+      state.noMoves = 0;
+      state.quizIndex = 0;
+      state.score = 0;
+
+      document.getElementById('letter-modal').classList.remove('active');
+      document.getElementById('jar').classList.remove('open');
+      document.getElementById('btn-yes').style.transform = 'scale(1)';
+      document.getElementById('btn-no').style.display = 'inline-flex';
+      document.getElementById('btn-no').style.transform = 'translate(0, 0)';
+      document.getElementById('quiz-body').style.display = 'block';
+      document.getElementById('quiz-result').style.display = 'none';
+
+      countdownSecs = 57;
+      navigateTo(1);
+      startMidnightCountdown();
+    }
+
+    /* BURST PARTICLES */
+    function createHeartBurst(x, y, count) {
+      const container = document.getElementById('particle-container');
+      for(let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.textContent = ['❤️', '💖', '✨', '🌸'][Math.floor(Math.random() * 4)];
+        p.style.position = 'absolute';
+        p.style.left = `${x}px`;
+        p.style.top = `${y}px`;
+        p.style.fontSize = `${Math.random() * 12 + 10}px`;
+        p.style.pointerEvents = 'none';
+        p.style.transition = 'all 0.9s ease-out';
+        container.appendChild(p);
+
+        const angle = Math.random() * Math.PI * 2;
+        const dist = Math.random() * 80 + 20;
+        
+        setTimeout(() => {
+          p.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px)`;
+          p.style.opacity = '0';
+        }, 20);
+
+        setTimeout(() => p.remove(), 900);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initStarBackground();
+      initFloatingEmojis();
+      startMidnightCountdown();
+    });
+  </script>
+</body>
+</html>
